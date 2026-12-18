@@ -37,6 +37,17 @@ export default function Project(props: ProjectProps) {
           <span>{project.techStack.join(' + ')}</span>
         </div>
       )}
+      <div className="mt-1">
+        <h5 className="font-bold">{t('achievement')}</h5>
+        <ul>
+          {project.achievements.map(achievement => (
+            <li key={achievement}>
+              <Point />
+              <span>{achievement}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
       {project.challenges && (
         <div className="mt-1">
           <h5 className="font-bold">{t('challenge')}</h5>
@@ -50,17 +61,6 @@ export default function Project(props: ProjectProps) {
           </ul>
         </div>
       )}
-      <div className="mt-1">
-        <h5 className="font-bold">{t('achievement')}</h5>
-        <ul>
-          {project.achievements.map(achievement => (
-            <li key={achievement}>
-              <Point />
-              <span>{achievement}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
       {project.links && (
         <div className="mt-1 flex items-baseline gap-2">
           <h5 className="shrink-0 whitespace-nowrap font-bold">{t('link')}</h5>
