@@ -32,12 +32,32 @@ export default function Resume(props: ResumeProps) {
           </a>
         </h3>
       )}
+      {resume.links && (
+        <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+          {resume.links.map(link => (
+            <a
+              key={link}
+              href={link}
+              target="_blank"
+              rel="noreferrer"
+              className="break-all text-primary underline"
+            >
+              {link}
+            </a>
+          ))}
+        </div>
+      )}
       <Section className="mt-2" title={t('baseInfo')}>
         <Profile profile={resume.profile} />
       </Section>
       <Section className="mt-2" title={t('advantage')}>
         <Advantage advantages={resume.advantages} />
       </Section>
+      {resume.skills && (
+        <Section className="mt-2" title={t('skills')}>
+          <p>{resume.skills.join(' · ')}</p>
+        </Section>
+      )}
       <Section className="mt-2" title={t('experience')}>
         <Experience experience={resume.experience} />
       </Section>

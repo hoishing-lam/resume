@@ -1,4 +1,4 @@
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { Profile } from './types';
 
 interface ProfileProps {
@@ -8,6 +8,7 @@ interface ProfileProps {
 export default function Profile(props: ProfileProps) {
   const { profile } = props;
   const t = useTranslations('base');
+  const locale = useLocale();
 
   const items = [
     {
@@ -23,7 +24,7 @@ export default function Profile(props: ProfileProps) {
     {
       key: 'language',
       label: t('language'),
-      value: profile.languages?.join('、')
+      value: profile.languages?.join(locale === 'zh' ? '、' : ', ')
     }
   ];
 
