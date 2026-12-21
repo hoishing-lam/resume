@@ -6,6 +6,7 @@ export interface Profile {
   gender: 'male' | 'female'; // 性别
   phone: string; // 电话
   email: string; // 邮箱
+  location?: string; // 所在地
   languages?: string[]; // 语言
 }
 
@@ -32,6 +33,8 @@ export interface Education {
 export interface Project {
   name: string; // 项目名
   introduction: string; // 项目简介
+  startTime?: string; // 开始时间
+  endTime?: string; // 结束时间
   techStack?: string[]; // 技术栈
   achievements: string[]; // 工作与业绩成就
   challenges?: string[]; // 难点
@@ -41,8 +44,6 @@ export interface Project {
  * 个人项目
  */
 export interface PersonalProject extends Project {
-  startTime?: string; // 开始时间
-  endTime?: string; // 结束时间
   links?: string[]; // 仓库、线上地址等
 }
 
@@ -68,6 +69,14 @@ export interface Experience {
 }
 
 /**
+ * 技能分组
+ */
+export interface SkillGroup {
+  label: string; // 分类名
+  items: string[]; // 技能项
+}
+
+/**
  * 简历信息
  */
 export interface Resume {
@@ -77,7 +86,7 @@ export interface Resume {
   educations: Education[]; // 学历
   experience: Experience[]; // 工作经历
   personalProjects?: PersonalProject[]; // 个人项目
-  skills?: string[]; // 专业技能
+  skills?: SkillGroup[]; // 专业技能
   links?: string[]; // 其他链接
   contributions?: string[]; // 开源与技术贡献
   certifications?: string[]; // 专业证书

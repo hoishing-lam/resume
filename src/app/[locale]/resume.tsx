@@ -20,18 +20,6 @@ export default function Resume(props: ResumeProps) {
   return (
     <article className="bg-card text-card-foreground text-sm leading-normal p-3 mx-auto md:max-w-3xl w-full rounded-lg">
       <h2 className="text-center text-2xl font-bold">{resume.profile.name}</h2>
-      {resume.url && (
-        <h3 className="text-center break-all">
-          <a
-            href={resume.url}
-            target="_blank"
-            rel="noreferrer"
-            className="text-primary underline"
-          >
-            {resume.url}
-          </a>
-        </h3>
-      )}
       {resume.links && (
         <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
           {resume.links.map(link => (
@@ -55,7 +43,14 @@ export default function Resume(props: ResumeProps) {
       </Section>
       {resume.skills && (
         <Section className="mt-2" title={t('skills')}>
-          <p>{resume.skills.join(' · ')}</p>
+          <ul className="flex flex-col gap-1">
+            {resume.skills.map(group => (
+              <li key={group.label}>
+                <span className="font-bold">{group.label}: </span>
+                <span>{group.items.join(' · ')}</span>
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
       <Section className="mt-2" title={t('experience')}>
@@ -67,6 +62,9 @@ export default function Resume(props: ResumeProps) {
           personalProjects={resume.personalProjects}
         />
       </Section>
+      <Section className="mt-2" title={t('education')}>
+        <Education educations={resume.educations} />
+      </Section>
       {resume.certifications && (
         <Section className="mt-2" title={t('certification')}>
           <Certification certifications={resume.certifications} />
@@ -77,9 +75,6 @@ export default function Resume(props: ResumeProps) {
           <Contribution contributions={resume.contributions} />
         </Section>
       )}
-      <Section className="mt-2" title={t('education')}>
-        <Education educations={resume.educations} />
-      </Section>
     </article>
   );
 }

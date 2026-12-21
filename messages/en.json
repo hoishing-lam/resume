@@ -5,13 +5,19 @@
     "experience": "Experience",
     "project": "Project Experience",
     "personalPortfolio": "Personal Projects",
-    "contribution": "Open Source",
+    "contribution": "Open Source Contributions",
     "skills": "Skills",
     "education": "Education",
     "name": "Name",
     "phone": "Phone",
     "email": "Email",
+    "location": "Location",
+    "guangzhou": "Guangzhou",
     "language": "Languages",
+    "skillAI": "Streaming & AI",
+    "skillFrontend": "Frontend",
+    "skillEngineering": "Engineering & Tooling",
+    "skillBackend": "Backend & Data",
     "mandarin": "Mandarin",
     "english": "English",
     "cantonese": "Cantonese",
@@ -34,54 +40,54 @@
   },
   "profile": {
     "name": "Haisheng Lin",
-    "advantage1": "7 years of frontend experience; M.S. in Computer Science (QS Top 200); owned the frontend architecture and core implementation of an enterprise AI agent platform from 0 to 1",
-    "advantage2": "Core strengths: streaming session and state runtimes, generative UI (A2UI), multi-client monorepos and shared component libraries, permission-heavy admin systems",
-    "advantage3": "Chinese invention patent application published as CN121561884A",
+    "advantage1": "8+ years of frontend experience; core frontend member of an enterprise AI agent platform (7 tenants, 16 business systems integrated), with Node.js backend development and cross-team collaboration experience",
+    "advantage2": "Core strengths: streaming session and state runtimes, generative UI (A2UI), multi-client monorepo and shared component library, permission-heavy admin systems",
+    "advantage3": "Granted Chinese invention patent “Frontend Architecture for an Enterprise Admin Permission Management System” (grant publication no. CN121561884B)",
     "experience": {
       "gci": {
         "company": "Guangzhou Jiaoxintou Technology Co., Ltd.",
         "agentos": {
           "name": "Enterprise Agent Operating System (GCI Agent OS)",
-          "introduction": "An enterprise-grade agent operating system covering the full agent lifecycle, streaming sessions, capability center (Skill/Tool/MCP/Plugin/Hook/Workflow), knowledge base and marketplace, secure sandbox, scheduled tasks and multi-tenant governance; delivered as a web workspace, admin portal, embed client and open APIs.",
-          "challenge1": "The chat pipeline involves streaming connections, tool calls, reasoning, sub-agents, structured follow-up questions and resumable streams; page refresh, session switching, stop/resend and concurrent views were prone to duplicate streams, cross-session leakage and inconsistent state. Long conversations also required pagination, replay, collapsing and incremental rendering to balance performance and consistency.",
-          "challenge2": "Generative UI had to support state, conditional rendering and interactions for charts, forms and dashboards without executing model-generated code.",
-          "challenge3": "The web workspace, admin portal and embed client shared large amounts of message, session and request logic, but their credentials and host environments differed: user JWTs, app-level tokens, SSO tickets and cross-origin embedding. Simple duplication caused maintenance overhead, behavioral drift and token privilege leakage.",
-          "achievement1": "Core member of the 0→1 build; responsible for the architecture and core implementation of the web workspace, admin portal, embed client and 16 shared packages; set up a monorepo engineering system, unified API and data layer, 50+ base components, 49 AI components and CI/CD, enabling multi-client reuse and private deployment.",
-          "achievement2": "Built an in-house streaming session runtime: unified streaming message protocol and state management supporting pagination, replay, resumable streaming and abort, with a single active stream per session; powered sub-agents, structured follow-ups and merged continuations, eliminating duplicate streams and cross-session leakage after refresh, switching or stop/resend.",
-          "achievement3": "Designed the A2UI declarative generative-UI channel: constrained schemas limit model output and support element-level state, conditional rendering and whitelisted actions; renders 16 A2UI controls (forms, tables, charts, images, etc.) so AI-generated charts, forms and dashboards are interactive without executing arbitrary code; paired with a micro-app sandbox and unified multi-client authentication to keep generated content and embed-client integration securely isolated.",
-          "achievement4": "Built 30+ admin portal modules with multi-tenant and resource-level permissions, operation audit and multi-dimensional dashboards; enabled configuration-driven operations for agents, models, skills, MCP, plugins, workflows and scheduled tasks.",
-          "achievement5": "Built the knowledge-base/RAG and knowledge-base/plugin marketplaces: covering document upload and parsing, collaborators and approvals, citation backlinks and source preview, with session-level plugin and knowledge-base mounting.",
-          "achievement6": "Designed the Host Manifest host-control protocol and workbench assistant: lets the assistant understand and operate 10 core workspace pages, supporting page-context reading and view actions such as navigation and filtering (write actions require user confirmation), exposing session details, knowledge base and scheduled-task capabilities; the floating panel supports dragging and edge-docking. The protocol is also reused by the portal, covering 10+ admin pages."
+          "introduction": "An enterprise-grade agent operating system covering the full agent lifecycle, streaming sessions, capability center (skills, tools, MCP, plugins, hooks, workflows), knowledge base and marketplace, secure sandbox, scheduled tasks and multi-tenant governance; delivered as a web workspace, admin portal, embed client and open APIs.",
+          "achievement1": "Frontend core member of the 2–3 person team that built the platform from 0 to 1: responsible for the design, implementation and maintenance of the web workspace, embed client and 16 internal shared packages (e.g. session-core, a2ui-core/renderer, host-manifest), plus part of backend development and cross-team coordination; set up the monorepo tooling, unified API and data layer, and CI/CD; introduced and customized 50+ base components and 49 AI components on top of shadcn/ui and AI Elements, enabling multi-client reuse and private deployment.",
+          "achievement2": "The platform now serves 7 tenants and 388 users, with 50 agents and 16 business systems connected; 1,000+ model calls per day at a 99.6% success rate.",
+          "achievement3": "To eliminate duplicate streams, cross-session leakage and inconsistent state caused by refresh, session switching, stop/resend and concurrent views, built an in-house streaming session runtime: unified streaming message protocol and state management supporting pagination, replay, resumable streaming and abort, with a single active stream per session; powered sub-agents, structured follow-ups and merged continuations, and kept long-session collapsing and incremental rendering performant.",
+          "achievement4": "To meet the safety and interactivity requirements of generative UI, built an in-house A2UI-style declarative UI channel: constrained schemas limit model output and support element-level state, conditional rendering and whitelisted actions; it renders 16 A2UI controls (forms, tables, charts, images, etc.) so AI-generated charts, forms and dashboards are interactive without executing arbitrary code; integrated with a micro-app sandbox and unified multi-client authentication and authorization to keep generated content and embed-client integration securely isolated.",
+          "achievement5": "Designed the Host Manifest host-control protocol and workbench assistant: lets the assistant understand and operate 10 core workspace pages/views, supporting page-context reading and view actions such as navigation and filtering (write actions require user confirmation), exposing session-detail, knowledge-base and scheduled-task capabilities; the floating panel supports dragging and edge-docking. The protocol is also reused by the portal, covering 10+ admin pages."
         },
         "infra": {
-          "name": "Core Technology Infrastructure",
-          "introduction": "To improve R&D quality and efficiency, the company set up a Core Technology Team to provide technical infrastructure and foundational capabilities for all business project teams.",
-          "achievement1": "Drove the company-wide component library initiative: extracted core reusable components to improve reusability and maintainability, adopted by 10+ projects with 95%+ usage.",
-          "achievement2": "Researched and rolled out a CI/CD solution across company projects, reducing manual build/deployment errors and cutting build and deployment time by 80%.",
-          "achievement3": "During a critical delivery with limited frontend capacity, proactively established an AI-assisted development workflow and guidelines, enabling backend engineers to generate business code directly from requirement documents with AI, ensuring on-time delivery."
+          "name": "Foundational Technology Infrastructure",
+          "introduction": "To improve R&D quality and efficiency, the company set up a Foundational Technology Team to provide engineering infrastructure and shared capabilities for all business project teams.",
+          "achievement1": "During a critical delivery with limited frontend capacity, proactively established an AI-assisted development workflow and guidelines, enabling backend engineers to generate business code directly from requirement documents with AI, ensuring on-time delivery.",
+          "achievement2": "Drove the company-wide component library initiative: extracted core reusable components to improve reusability and maintainability, adopted by 10+ projects with 95%+ component usage; the enterprise admin permission frontend architecture built on this component system was granted an invention patent (grant publication no. CN121561884B).",
+          "achievement3": "Researched and rolled out a CI/CD solution across company projects, reducing manual build/deployment errors and cutting build and deployment time by 80%."
         }
       },
       "kingsoft": {
         "company": "Zhuhai Kingsoft Office Software Co., Ltd.",
-        "admin": {
-          "name": "Enterprise Admin System",
-          "introduction": "An enterprise admin system integrating multiple applications to manage enterprise assets; main modules include basic company information, organizational structure, team management, operation logs and enterprise security settings.",
-          "achievement1": "Introduced unit testing and raised average line coverage of new modules to above 85%, improving delivery quality with no critical production defects.",
-          "achievement2": "Designed and implemented an i18n resource automation workflow, reducing maintenance and regression-test effort by an average of 0.5–1 hour, and extended it to multiple projects."
-        }
+        "introduction": "Developed the enterprise admin system; introduced unit testing (85%+ line coverage on new modules) and i18n automation."
       },
       "xiao": {
         "company": "Guangdong Xiao Education Technology Co., Ltd.",
-        "course": {
-          "name": "Online Enrollment",
-          "introduction": "A hybrid app for parents to enroll their children in courses.",
-          "achievement1": "Introduced frontend error monitoring and fixed high-frequency issues, cutting the error rate from 16% to 11%",
-          "achievement2": "Optimized build and dev compilation configuration, improving compile speed by 25%"
-        }
+        "introduction": "Developed the online enrollment app; introduced error monitoring and build performance optimization."
+      },
+      "turing": {
+        "company": "Guangzhou Turing Technology Co., Ltd."
+      }
+    },
+    "personalProjects": {
+      "resume": {
+        "name": "Bilingual Resume Site",
+        "introduction": "Personal resume site supporting Chinese/English switching and responsive and print layouts.",
+        "achievement1": "Designed responsive and print styles, semantic color tokens and bilingual content structure; automated build and deployment to GitHub Pages via GitHub Actions"
       }
     },
     "contribution": {
-      "contribution1": "Contributed components and documentation to the open-source @antmjs/vantui project"
+      "contribution1": "Contributed code, maintained and extended component features and documentation for the open-source @antmjs/vantui project"
     }
+  },
+  "meta": {
+    "title": "Haisheng Lin | Senior Frontend Engineer · AI Agent Platform",
+    "description": "Resume of Haisheng Lin, Senior Frontend Engineer focused on enterprise AI agent platforms, streaming sessions and generative UI"
   }
 }
