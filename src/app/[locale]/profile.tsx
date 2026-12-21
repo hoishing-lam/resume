@@ -22,6 +22,11 @@ export default function Profile(props: ProfileProps) {
       value: profile.email
     },
     {
+      key: 'location',
+      label: t('location'),
+      value: profile.location
+    },
+    {
       key: 'language',
       label: t('language'),
       value: profile.languages?.join(locale === 'zh' ? '、' : ', ')

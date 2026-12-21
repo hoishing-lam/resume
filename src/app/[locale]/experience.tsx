@@ -22,6 +22,9 @@ export default function Experience(props: ExperienceProps) {
               <span>{exp.endTime}</span>
             </div>
           </div>
+          {exp.introduction && (
+            <p className="mt-1 text-muted-foreground">{exp.introduction}</p>
+          )}
         </li>
       ))}
     </ul>

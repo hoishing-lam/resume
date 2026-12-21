@@ -12,7 +12,7 @@ export default function Project(props: ProjectProps) {
 
   const period =
     project.startTime && project.endTime
-      ? `${project.startTime}-${project.endTime}`
+      ? `${project.startTime} - ${project.endTime}`
       : project.startTime;
 
   return (

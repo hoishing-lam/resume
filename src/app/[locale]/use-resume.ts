@@ -6,13 +6,13 @@ export function useResume() {
   const t = useTranslations('profile');
 
   const resume: Resume = {
-    url: 'https://hoishing-lam.github.io/resume',
     advantages: [t('advantage1'), t('advantage2'), t('advantage3')],
     profile: {
       name: t('name'),
       gender: 'male',
       phone: '13802720439',
       email: '504405161@qq.com',
+      location: baseT('guangzhou'),
       languages: [baseT('mandarin'), baseT('english'), baseT('cantonese')]
     },
     educations: [
@@ -27,22 +27,12 @@ export function useResume() {
         endTime: '2017'
       },
       {
-        key: 'gdufs-cs',
+        key: 'gdufs',
         school: {
           name: baseT('gdufs')
         },
         degree: baseT('bachelor'),
-        major: baseT('computerScience'),
-        startTime: '2011',
-        endTime: '2015'
-      },
-      {
-        key: 'gdufs-finance',
-        school: {
-          name: baseT('gdufs')
-        },
-        degree: baseT('bachelor'),
-        major: baseT('finance'),
+        major: [baseT('computerScience'), baseT('finance')],
         startTime: '2011',
         endTime: '2015'
       }
@@ -58,6 +48,8 @@ export function useResume() {
           {
             name: t('experience.gci.agentos.name'),
             introduction: t('experience.gci.agentos.introduction'),
+            startTime: '2026.05',
+            endTime: baseT('now'),
             techStack: [
               'Next.js 16',
               'React 19',
@@ -73,18 +65,14 @@ export function useResume() {
               t('experience.gci.agentos.achievement2'),
               t('experience.gci.agentos.achievement3'),
               t('experience.gci.agentos.achievement4'),
-              t('experience.gci.agentos.achievement5'),
-              t('experience.gci.agentos.achievement6')
-            ],
-            challenges: [
-              t('experience.gci.agentos.challenge1'),
-              t('experience.gci.agentos.challenge2'),
-              t('experience.gci.agentos.challenge3')
+              t('experience.gci.agentos.achievement5')
             ]
           },
           {
             name: t('experience.gci.infra.name'),
             introduction: t('experience.gci.infra.introduction'),
+            startTime: '2023.04',
+            endTime: '2026.04',
             techStack: [
               'Vue 3',
               'Element Plus',
@@ -106,17 +94,7 @@ export function useResume() {
         title: baseT('feEngineer'),
         startTime: '2020.08',
         endTime: '2023.02',
-        projects: [
-          {
-            name: t('experience.kingsoft.admin.name'),
-            introduction: t('experience.kingsoft.admin.introduction'),
-            techStack: ['Vue 2', 'Element UI', 'Webpack'],
-            achievements: [
-              t('experience.kingsoft.admin.achievement1'),
-              t('experience.kingsoft.admin.achievement2')
-            ]
-          }
-        ]
+        introduction: t('experience.kingsoft.introduction')
       },
       {
         id: 'xiao',
@@ -124,32 +102,72 @@ export function useResume() {
         title: baseT('feEngineer'),
         startTime: '2019.04',
         endTime: '2020.06',
-        projects: [
-          {
-            name: t('experience.xiao.course.name'),
-            introduction: t('experience.xiao.course.introduction'),
-            techStack: ['React', 'unstated-next', 'ant-design', 'Webpack'],
-            achievements: [
-              t('experience.xiao.course.achievement1'),
-              t('experience.xiao.course.achievement2')
-            ]
-          }
-        ]
+        introduction: t('experience.xiao.introduction')
+      },
+      {
+        id: 'turing',
+        company: t('experience.turing.company'),
+        title: baseT('feEngineer'),
+        startTime: '2018.07',
+        endTime: '2019.04'
       }
     ],
     certifications: [baseT('cet6'), baseT('qcsp')],
+    personalProjects: [
+      {
+        name: t('personalProjects.resume.name'),
+        introduction: t('personalProjects.resume.introduction'),
+        techStack: [
+          'Next.js',
+          'React',
+          'TypeScript',
+          'Tailwind CSS',
+          'next-intl'
+        ],
+        achievements: [t('personalProjects.resume.achievement1')],
+        links: ['https://hoishing-lam.github.io/resume']
+      }
+    ],
     skills: [
-      'TypeScript',
-      'React',
-      'Next.js',
-      'Vue',
-      'Tailwind CSS',
-      'Vite',
-      'Webpack',
-      'Turborepo',
-      'Node.js',
-      'Fastify',
-      'Prisma'
+      {
+        label: baseT('skillAI'),
+        items: [
+          'Agent Runtime',
+          'SSE / WebSocket',
+          'Streaming State',
+          'MCP',
+          'A2UI',
+          'Micro-app Sandbox'
+        ]
+      },
+      {
+        label: baseT('skillFrontend'),
+        items: [
+          'React 19',
+          'Next.js 16',
+          'Vue 3',
+          'TypeScript',
+          'Tailwind CSS',
+          'SWR',
+          'Zod',
+          'shadcn/ui'
+        ]
+      },
+      {
+        label: baseT('skillEngineering'),
+        items: [
+          'Turborepo',
+          'pnpm Monorepo',
+          'Component Library',
+          'GitLab CI/CD',
+          'Node Test Runner',
+          'Docker'
+        ]
+      },
+      {
+        label: baseT('skillBackend'),
+        items: ['Node.js', 'Fastify', 'Prisma']
+      }
     ],
     contributions: [t('contribution.contribution1')],
     links: ['https://github.com/hoishing-lam']
